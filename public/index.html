@@ -1,15 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My First Server！</title>
-  <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 50px auto; }
-    h1 { color: #333; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Site</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>Welcome to My Server 😄</h1>
-  <p>This page is being served by Node.js and Express.</p>
-  <p>I built this myself.</p>
+
+  <canvas id="ocean-canvas"></canvas>
+
+  <nav>
+    <a class="nav-logo" href="/">MySite</a>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Welcome to My Site</h1>
+    <p>A clean, simple starting point built with Node.js and Express.</p>
+    <a class="btn" href="/api/greeting?name=You">Say Hello</a>
+  </main>
+
+  <footer>
+    <p>© 2024 MySite · <a href="https://github.com">GitHub</a></p>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('ocean-canvas');
+    const ctx = canvas.getContext('2d');
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    // Wave layers: amplitude, wavelength, speed, opacity
+    const waves = [
+      { A: 38, L: 0.012, speed: 0.018, phase: 0,    alpha: 0.55 },
+      { A: 28, L: 0.009, speed: 0.012, phase: 2.1,  alpha: 0.40 },
+      { A: 18, L: 0.016, speed: 0.022, phase: 4.5,  alpha: 0.30 },
+      { A: 12, L: 0.022, speed: 0.030, phase: 1.2,  alpha: 0.20 },
+    ];
+
+    // Floating particles (bubbles / foam)
+    const particles = Array.from({ length: 38 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 2.5 + 0.8,
+      speedY: -(Math.random() * 0.00015 + 0.00005),
+      speedX: (Math.random() - 0.5) * 0.00008,
+      alpha: Math.random() * 0.4 + 0.1,
+    }));
+
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function drawBackground() {
+      const h = canvas.height, w = canvas.width;
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      if (dark) {
+        grad.addColorStop(0,   '#020d18');
+        grad.addColorStop(0.5, '#03224a');
+        grad.addColorStop(1,   '#041f3b');
+      } else {
+        grad.addColorStop(0,   '#caf0f8');
+        grad.addColorStop(0.5, '#90e0ef');
+        grad.addColorStop(1,   '#48cae4');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function drawWave(wave, t) {
+      const w = canvas.width, h = canvas.height;
+      const baseY = h * 0.58;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 3) {
+        const y = baseY
+          + Math.sin(x * wave.L + t * wave.speed + wave.phase) * wave.A
+          + Math.sin(x * wave.L * 0.5 + t * wave.speed * 0.7) * (wave.A * 0.4);
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+
+      const waveGrad = ctx.createLinearGradient(0, baseY - wave.A, 0, h);
+      if (dark) {
+        waveGrad.addColorStop(0, `rgba(0, 150, 199, ${wave.alpha})`);
+        waveGrad.addColorStop(1, `rgba(2, 20, 50,  ${wave.alpha * 0.6})`);
+      } else {
+        waveGrad.addColorStop(0, `rgba(0, 119, 182, ${wave.alpha})`);
+        waveGrad.addColorStop(1, `rgba(3, 180, 230, ${wave.alpha * 0.5})`);
+      }
+      ctx.fillStyle = waveGrad;
+      ctx.fill();
+    }
+
+    function drawParticles() {
+      const w = canvas.width, h = canvas.height;
+      particles.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+        if (p.x < 0 || p.x > 1) p.speedX *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = dark
+          ? `rgba(144, 207, 224, ${p.alpha})`
+          : `rgba(255, 255, 255, ${p.alpha + 0.2})`;
+        ctx.fill();
+      });
+    }
+
+    let t = 0;
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawBackground();
+      waves.forEach(w => drawWave(w, t));
+      drawParticles();
+      t++;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
 </body>
 </html>

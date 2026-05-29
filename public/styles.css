@@ -1,0 +1,177 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Light mode (default) ── */
+:root {
+  --bg: #e8f4f8;
+  --surface: rgba(255, 255, 255, 0.75);
+  --text-primary: #0d2b3e;
+  --text-secondary: #3a6b85;
+  --nav-shadow: rgba(0, 60, 100, 0.12);
+  --link-hover-bg: rgba(0, 120, 180, 0.1);
+  --btn-bg: #0077b6;
+  --btn-text: #ffffff;
+}
+
+/* ── Dark mode ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #020d18;
+    --surface: rgba(5, 25, 45, 0.8);
+    --text-primary: #caf0f8;
+    --text-secondary: #90cfe0;
+    --nav-shadow: rgba(0, 0, 0, 0.5);
+    --link-hover-bg: rgba(0, 150, 199, 0.15);
+    --btn-bg: #0096c7;
+    --btn-text: #ffffff;
+  }
+}
+
+/* ── Base ── */
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Ocean canvas background ── */
+#ocean-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+nav, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Navbar ── */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 60px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 3px var(--nav-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-links a:hover {
+  background: var(--link-hover-bg);
+  color: var(--text-primary);
+}
+
+.nav-links a.active {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+/* ── Hero ── */
+main {
+  flex: 1;
+  max-width: 720px;
+  margin: 80px auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 12px rgba(0, 100, 160, 0.2);
+}
+
+p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.8rem;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s, transform 0.15s;
+  box-shadow: 0 4px 15px rgba(0, 119, 182, 0.35);
+}
+
+.btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--link-hover-bg);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+footer a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+footer a:hover {
+  color: var(--text-primary);
+}
